@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajakan Kencan ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+background:white;
+width:100%;
+max-width:500px;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+margin-bottom:15px;
+}
+
+p{
+margin-bottom:20px;
+line-height:1.6;
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+margin:8px;
+}
+
+.yes{
+background:#ff4f8b;
+color:white;
+}
+
+.no{
+background:#ddd;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+}
+
+.result{
+background:#fff3f8;
+padding:20px;
+border-radius:15px;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+<h1>Hai ❤️</h1>
+<p>
+Aku punya pertanyaan penting buat kamu...
+</p>
+
+<button class="yes" onclick="nextPage()">
+Lanjut 🌹
+</button>
+</div>
+
+<div class="container hidden" id="page2">
+<h1>🥺❤️</h1>
+
+<p>
+Mau nggak kamu pergi kencan denganku?
+</p>
+
+<button class="yes" onclick="showForm()">
+Mau ❤️
+</button>
+
+<button class="no" id="noBtn">
+Gamau 😝
+</button>
+</div>
+
+<div class="container hidden" id="page3">
+<h1>YAYYY ❤️</h1>
+
+<p>
+Sekarang bantu aku menentukan kencan kita ya 🥰
+</p>
+
+<input type="date" id="tanggal">
+
+<input type="time" id="jam">
+
+<input
+type="text"
+id="tempat"
+placeholder="Mau pergi ke mana?"
+>
+
+<button class="yes" onclick="finishDate()">
+Konfirmasi Kencan ❤️
+</button>
+</div>
+
+<div class="container hidden" id="page4">
+<h1>🎉 Kencan Kita Jadi! ❤️</h1>
+
+<div class="result">
+<p id="hasilTanggal"></p>
+<p id="hasilJam"></p>
+<p id="hasilTempat"></p>
+</div>
+
+<p>
+Aku nggak sabar ketemu kamu 🥹🌹
+</p>
+</div>
+
+<script>
+
+function nextPage(){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+}
+
+function showForm(){
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("page3").classList.remove("hidden");
+}
+
+function finishDate(){
+
+let tanggal=document.getElementById("tanggal").value;
+let jam=document.getElementById("jam").value;
+let tempat=document.getElementById("tempat").value;
+
+document.getElementById("hasilTanggal").innerHTML=
+"📅 Tanggal: "+tanggal;
+
+document.getElementById("hasilJam").innerHTML=
+"🕒 Jam: "+jam;
+
+document.getElementById("hasilTempat").innerHTML=
+"📍 Tempat: "+tempat;
+
+document.getElementById("page3").classList.add("hidden");
+document.getElementById("page4").classList.remove("hidden");
+}
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+});
+
+</script>
+
+</body>
+</html>
